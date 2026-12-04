@@ -1,12 +1,18 @@
 # BeliefView
 
+[Open the live 3D demo](https://beliefview.reidsendroff.com/)
+
 ## 3D simulation overview
 
 In the procedural forest simulator, three camera views show how the same scene looks from different positions. An external view and replay let a reviewer see when trees block a camera's view. The public materials include the recorded vision results below. The runnable study and example clips in this repository are 2D.
 
 ## Synthetic vision results
 
-The simulator produces aligned RGB images, semantic class masks and depth maps. The dataset contains 72,000 examples from 1,200 synthetic worlds, with 57,600 training images and 7,200 each for validation and testing. On the test set, the segmentation model reached a mean intersection over union of 0.9864. This measures overlap between predicted and reference masks, averaged over classes. [Recorded evaluation](demo3d/vision/trained-model-results.json).
+The simulator produces aligned RGB images, semantic class masks and depth maps. The dataset contains 72,000 examples from 1,200 synthetic worlds, with 57,600 training images and 7,200 each for validation and testing. On the 7,200 held-out synthetic test images, the segmentation model reached an intersection over union of 0.959 for the person class and a mean intersection over union of 0.9864 across the six classes. Intersection over union measures the overlap between predicted and reference masks for a class, and the mean averages it over the six classes. [Recorded evaluation](demo3d/vision/trained-model-results.json).
+
+## Graph neural network pilot
+
+A small graph neural network pilot across six simulated worlds did not improve on simply holding position. On held-out waypoints, root mean squared error was 12.23 m for the graph neural network against 6.89 m for holding position (lower is better), so the analytic coordinator remained the default.
 
 ## Frozen 2D search study
 
