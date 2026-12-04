@@ -1,0 +1,8 @@
+# Frozen v2 experiment protocol
+
+- v2 is the headline regardless of its outcome. v1 remains labelled as an earlier record, including its lambda = 0 limitation and twice-used test split.
+- Keep the map, scenarios, sensor, subject model, planner candidates/horizon/commit, orbit margin 2, scan yaw 45 degrees, and outside decision threshold 0.9 unchanged. Only the travel penalty selection rule and episode streams change.
+- Tune one shared strictly positive lambda from {0.0005, 0.001, 0.002, 0.004} on 100 new validation episodes in each of scenarios A and B, split id 3. Select the largest lambda whose combined validation reacquisition fraction is within 0.03 absolute of the grid's best. Record all candidates, rates, distances, and the selected value. The no-miss ablation inherits the same selected lambda.
+- Run once on 200 fresh final episodes per scenario, split id 4. Run lambda = 0 on those same final episodes only as a labelled paired reference arm, never as a tuning candidate or a replacement headline. Freeze the config and seed mapping before this run. Any substantive correction after viewing v2 final results requires a separately labelled v3 and new seeds.
+- Preserve v1 `config/frozen.json` and `results/` byte-for-byte in an archive before v2 runs. Keep its existing command usable or provide an explicit v1 reproduction command. The new final run should protect against an accidental second inferential run, while allowing a deliberate reproducibility check that is labelled as such.
+- Local baseline commit `38ebecd` was created before v2 edits. Keep v1's generated results unmodified in that commit and in the checksum archive. Record the v2 source revision or source checksum as well as its config hash. Do not merge v1 and v2 outcome tables.
